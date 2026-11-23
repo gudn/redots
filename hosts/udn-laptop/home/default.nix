@@ -21,6 +21,7 @@
       qFlipper
       steam
       wireshark
+      unstable.picard
     ];
 
     services.podman.enable = true;

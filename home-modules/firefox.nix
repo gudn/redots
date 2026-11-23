@@ -161,6 +161,9 @@
         "x-scheme-handler/http" = [ "firefox.desktop" ];
         "x-scheme-handler/https" = [ "firefox.desktop" ];
         "application/pdf" = [ "firefox.desktop" ];
+        "audio/mpeg" = [ "firefox.desktop" ];
+        "audio/mp3" = [ "firefox.desktop" ];
+        "audio/x-mp3" = [ "firefox.desktop" ];
       };
     };
   };
