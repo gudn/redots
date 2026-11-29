@@ -51,4 +51,8 @@
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.intel.sgx.provision = {
+    enable = true;
+    group = "sgx_prv";
+  };
 }

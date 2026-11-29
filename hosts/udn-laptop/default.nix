@@ -49,6 +49,7 @@
       "input"
       "dialout"
       "pcap"
+      config.hardware.cpu.intel.sgx.provision.group
     ];
   };
   home-manager.users.udn = ./home;
