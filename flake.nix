@@ -2,10 +2,10 @@
   description = "gudn dots";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nur = {
@@ -14,14 +14,6 @@
     };
     nix-index-database = {
       url = "github:nix-community/nix-index-database";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    noctalia-greeter = {
-      url = "github:noctalia-dev/noctalia-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-    noctalia = {
-      url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -34,8 +26,6 @@
       home-manager,
       nur,
       nix-index-database,
-      noctalia-greeter,
-      noctalia,
       ...
     }:
     let
@@ -48,7 +38,6 @@
           imports = [
             home-manager.nixosModules.default
             nur.modules.nixos.default
-            noctalia-greeter.nixosModules.default
 
             ./host-modules
           ];
@@ -69,7 +58,6 @@
             home-manager = {
               sharedModules = [
                 nix-index-database.homeModules.default
-                noctalia.homeModules.default
 
                 ./home-modules
               ];

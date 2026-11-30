@@ -30,9 +30,9 @@
         git = {
           autoForwardBranches = "none";
 
-          pagers = [
+          diffRenderers = [
             {
-              pager = builtins.replaceStrings [ "\n" ] [ " " ] ''
+              command = builtins.replaceStrings [ "\n" ] [ " " ] ''
                 ${pkgs.delta}/bin/delta
                   --dark
                   --paging=never
