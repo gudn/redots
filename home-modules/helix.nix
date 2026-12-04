@@ -7,6 +7,7 @@
 {
   options = {
     redots.helix.enable = lib.mkEnableOption "helix editor";
+    redots.helix.nixAutoFormat = lib.mkEnableOption "globally autoformatting nix files";
   };
 
   config = lib.mkIf config.redots.helix.enable {
@@ -27,6 +28,16 @@
           };
         };
       };
+      languages.language = lib.mkIf config.redots.helix.nixAutoFormat [
+        {
+          name = "nix";
+          auto-format = true;
+          formatter = {
+            command = lib.getExe pkgs.nixfmt;
+            args = [ "--filename=%{buffer_name}" ];
+          };
+        }
+      ];
     };
   };
 }

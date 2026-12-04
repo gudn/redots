@@ -7,6 +7,8 @@
 
       presets.base.enable = true;
       presets.desktop.enable = true;
+
+      helix.nixAutoFormat = true;
     };
 
     home.username = "udn";
