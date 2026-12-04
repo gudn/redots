@@ -203,6 +203,13 @@
               "media"
               "next"
             ];
+            XF86AudioRecord.spawn = [
+              noctalia
+              "msg"
+              "panel-toggle"
+              "control-center"
+              "media"
+            ];
 
             "Mod+O" = {
               _props.repeat = false;
