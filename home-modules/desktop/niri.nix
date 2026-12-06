@@ -106,7 +106,7 @@
                 "launcher"
               ];
             };
-            "Mod+C" = {
+            "Mod+V" = {
               _props.hotkey-overlay-title = "Open a clipboard manager";
               spawn = [
                 noctalia
@@ -305,6 +305,9 @@
             "Mod+B".toggle-window-floating = { };
             "Mod+Shift+B".switch-focus-between-floating-and-tiling = { };
             "Mod+W".toggle-column-tabbed-display = { };
+
+            "Mod+C".center-column = { };
+            "Mod+Ctrl+C".center-visible-columns = { };
 
             "Print".spawn = [
               noctalia
