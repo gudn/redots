@@ -173,7 +173,10 @@
         system.monitor.enabled = true;
 
         plugins = {
-          enabled = [ "noctalia/timer" ];
+          enabled = [
+            "noctalia/timer"
+            "noctalia/notes"
+          ];
           source = [
             {
               name = "official";

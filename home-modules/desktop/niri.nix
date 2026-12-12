@@ -89,6 +89,13 @@
         binds =
           let
             noctalia = "${config.programs.noctalia.package}/bin/noctalia";
+            noctalia-msg =
+              args:
+              [
+                noctalia
+                "msg"
+              ]
+              ++ args;
           in
           {
             "Mod+Shift+Slash".show-hotkey-overlay = { };
@@ -99,113 +106,83 @@
             };
             "Mod+D" = {
               _props.hotkey-overlay-title = "Open a Launcher";
-              spawn = [
-                noctalia
-                "msg"
+              spawn = noctalia-msg [
                 "panel-toggle"
                 "launcher"
               ];
             };
             "Mod+V" = {
               _props.hotkey-overlay-title = "Open a clipboard manager";
-              spawn = [
-                noctalia
-                "msg"
+              spawn = noctalia-msg [
                 "panel-toggle"
                 "clipboard"
               ];
             };
             "Mod+E" = {
               _props.hotkey-overlay-title = "Open a control center";
-              spawn = [
-                noctalia
-                "msg"
+              spawn = noctalia-msg [
                 "panel-toggle"
                 "control-center"
               ];
             };
             "Mod+G" = {
               _props.hotkey-overlay-title = "Open a system monitor";
-              spawn = [
-                noctalia
-                "msg"
+              spawn = noctalia-msg [
                 "panel-toggle"
                 "control-center"
                 "system"
               ];
             };
+            "Mod+X".spawn = noctalia-msg [
+              "panel-toggle"
+              "noctalia/notes:panel"
+              "scratchpad"
+            ];
+            "Mod+Ctrl+X".spawn = noctalia-msg [
+              "panel-toggle"
+              "noctalia/notes:panel"
+              "home"
+            ];
 
             XF86AudioRaiseVolume = {
               _props.allow-when-locked = true;
-              spawn = [
-                noctalia
-                "msg"
-                "volume-up"
-              ];
+              spawn = noctalia-msg [ "volume-up" ];
             };
             XF86AudioLowerVolume = {
               _props.allow-when-locked = true;
-              spawn = [
-                noctalia
-                "msg"
-                "volume-down"
-              ];
+              spawn = noctalia-msg [ "volume-down" ];
             };
             XF86AudioMute = {
               _props.allow-when-locked = true;
-              spawn = [
-                noctalia
-                "msg"
-                "volume-mute"
-              ];
+              spawn = noctalia-msg [ "volume-mute" ];
             };
             XF86AudioMicMute = {
               _props.allow-when-locked = true;
-              spawn = [
-                noctalia
-                "msg"
-                "mic-mute"
-              ];
+              spawn = noctalia-msg [ "mic-mute" ];
             };
 
             XF86MonBrightnessUp = {
               _props.allow-when-locked = true;
-              spawn = [
-                noctalia
-                "msg"
-                "brightness-up"
-              ];
+              spawn = noctalia-msg [ "brightness-up" ];
             };
             XF86MonBrightnessDown = {
               _props.allow-when-locked = true;
-              spawn = [
-                noctalia
-                "msg"
-                "brightness-down"
-              ];
+              spawn = noctalia-msg [ "brightness-down" ];
             };
 
-            XF86AudioPlay.spawn = [
-              noctalia
-              "msg"
+            XF86AudioPlay.spawn = noctalia-msg [
               "media"
               "toggle"
             ];
-            XF86AudioPrev.spawn = [
-              noctalia
-              "msg"
+            XF86AudioPrev.spawn = noctalia-msg [
               "media"
               "previous"
             ];
-            XF86AudioNext.spawn = [
-              noctalia
-              "msg"
+            XF86AudioNext.spawn = noctalia-msg [
               "media"
               "next"
             ];
-            XF86AudioRecord.spawn = [
-              noctalia
-              "msg"
+            XF86AudioRecord.spawn = noctalia-msg [
               "panel-toggle"
               "control-center"
               "media"
