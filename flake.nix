@@ -16,6 +16,11 @@
       url = "github:nix-community/nix-index-database";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    noctalia-plugins = {
+      url = "github:noctalia-dev/official-plugins";
+      flake = false;
+    };
   };
 
   outputs =
@@ -26,6 +31,7 @@
       home-manager,
       nur,
       nix-index-database,
+      noctalia-plugins,
       ...
     }:
     let
@@ -63,6 +69,7 @@
               ];
               useUserPackages = true;
               useGlobalPkgs = true;
+              extraSpecialArgs = { inherit noctalia-plugins; };
             };
           };
         };

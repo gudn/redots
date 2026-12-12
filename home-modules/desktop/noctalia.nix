@@ -1,4 +1,9 @@
-{ lib, config, ... }:
+{
+  lib,
+  config,
+  noctalia-plugins,
+  ...
+}:
 {
   config = lib.mkIf config.redots.desktop.enable {
     programs.noctalia = {
@@ -64,6 +69,11 @@
           network = {
             vpn_status = "both";
           };
+
+          timer_bar = {
+            type = "noctalia/timer:bar";
+            show_idle_on_horizontal = false;
+          };
         };
 
         bar.default = {
@@ -78,7 +88,7 @@
           padding = 10;
 
           start = [
-            "notifications"
+            "timer_bar"
             "tray"
           ];
           center = [ "clock" ];
@@ -161,6 +171,20 @@
         };
 
         system.monitor.enabled = true;
+
+        plugins = {
+          enabled = [ "noctalia/timer" ];
+          source = [
+            {
+              name = "official";
+              kind = "path";
+              location = noctalia-plugins;
+              enabled = true;
+            }
+          ];
+        };
+
+        plugin_settings = { };
       };
     };
   };
