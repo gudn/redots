@@ -1,4 +1,5 @@
 {
+  pkgs,
   lib,
   config,
   noctalia-plugins,
@@ -7,6 +8,7 @@
 {
   config = lib.mkIf config.redots.desktop.enable {
     programs.noctalia = {
+      package = pkgs.unstable.noctalia;
       enable = true;
       systemd.enable = true;
 
