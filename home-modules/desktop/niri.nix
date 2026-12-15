@@ -298,42 +298,46 @@
             ];
           };
 
-        _children = [
-          {
-            window-rule = {
-              geometry-corner-radius = 10;
-              clip-to-geometry = true;
-            };
-          }
-          {
-            window-rule = {
-              open-maximized = true;
+        _children =
+          let
+            pipTitle = "^Picture-in-Picture$";
+          in
+          [
+            {
+              window-rule = {
+                geometry-corner-radius = 10;
+                clip-to-geometry = true;
+              };
+            }
+            {
+              window-rule = {
+                open-maximized = true;
 
-              _children = [
-                { match._props.app-id = "firefox$"; }
-                { match._props.app-id = "^org.telegram.desktop$"; }
-                { exclude._props.title = "^Picture-In-Picture$"; }
-              ];
-            };
-          }
-          {
-            window-rule = {
-              open-floating = true;
-              default-column-width.proportion = 0.33333;
-              default-window-height.proportion = 0.33333;
+                _children = [
+                  { match._props.app-id = "firefox$"; }
+                  { match._props.app-id = "^org.telegram.desktop$"; }
+                  { exclude._props.title = pipTitle; }
+                ];
+              };
+            }
+            {
+              window-rule = {
+                open-floating = true;
+                default-column-width.proportion = 0.33333;
+                default-window-height.proportion = 0.33333;
 
-              _children = [
-                { match._props.title = "^Picture-In-Picture$"; }
-              ];
-            };
-          }
-          {
-            layer-rule = {
-              match._props.namespace = "^noctalia-backdrop";
-              place-within-backdrop = true;
-            };
-          }
-        ];
+                _children = [
+                  { match._props.title = "^Picture-in-Picture$"; }
+                ];
+              };
+            }
+            {
+              layer-rule = {
+                match._props.namespace = "^noctalia-backdrop";
+                place-within-backdrop = true;
+              };
+            }
+          ];
       };
     };
   };
