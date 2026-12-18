@@ -2,6 +2,7 @@
   imports = [
     ./desktop.nix
     ./flipperzero.nix
+    ./libvirt.nix
     ./pcap.nix
   ];
 

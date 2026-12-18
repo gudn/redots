@@ -9,6 +9,7 @@
   redots = {
     desktop.enable = true;
     flipperzero.enable = true;
+    libvirt.enable = true;
     pcap = {
       enable = true;
       dumpcap.enable = true;
