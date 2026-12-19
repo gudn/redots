@@ -1,4 +1,10 @@
-{ lib, config, ... }: {
+{
+  pkgs,
+  lib,
+  config,
+  ...
+}:
+{
   options = {
     redots.libvirt.enable = lib.mkEnableOption "libvirt and virtuatlization";
   };
@@ -13,5 +19,7 @@
         };
       };
     };
+
+    environment.systemPackages = [ pkgs.passt ];
   };
 }
