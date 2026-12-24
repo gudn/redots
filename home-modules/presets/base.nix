@@ -28,7 +28,7 @@ let
             }" \
             --set NNN_ARCHMNT "${pkgs.fuse-archive}/bin/fuse-archive" \
             --set NNN_OPENER "$out/share/plugins/nuke" \
-            --set NNN_BMS "d:~/Downloads;w:~/work" \
+            --set NNN_BMS "d:~/Downloads;w:~/work;t:~/tmp" \
             --set NNN_ORDER "T:~/Downloads" \
             --set NNN_OPTS "xzeAEJR"
         '';
