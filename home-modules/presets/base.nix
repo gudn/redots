@@ -60,7 +60,10 @@ in
         enable = true;
         enableBashIntegration = true;
         enableFishIntegration = config.redots.fish.enable;
-        nix-direnv.enable = true;
+        nix-direnv = {
+          enable = true;
+          package = pkgs.unstable.nix-direnv;
+        };
       };
       git.ignores = lib.mkIf config.redots.git.enable [ ".direnv/ " ];
     };
